@@ -52,6 +52,8 @@ class _MyHomePageState extends State<MyHomePage> {
               '${_horario.hour.toString().padLeft(2, "0")}:${_horario.minute.toString().padLeft(2, "0")}',
               style: Theme.of(context).textTheme.headlineMedium,
             ),
+            ElevatedButton(onPressed: (){showTimePicker(context: context, initialTime: TimeOfDay.now());},
+             child: Text("Criar Alarme")),
           ],
         ),
       ),
