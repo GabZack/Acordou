@@ -1,0 +1,139 @@
+import 'dart:math';
+
+import 'package:material_ui/material_ui.dart';
+
+class JogoDaVelha extends StatefulWidget {
+  const new({super.key});
+
+  @override
+  State<JogoDaVelha> createState() => _JogoDaVelhaState();
+}
+
+class _JogoDaVelhaState extends State<JogoDaVelha> {
+  List<String> tabuleiro = List.filled(9, '');
+  int rodada = 1;
+  String mensagem = 'Sua vez!';
+  static const linhas = [
+    [0, 1, 2],
+    [3, 4, 5],
+    [6, 7, 8],
+    [0, 3, 6],
+    [1, 4, 7],
+    [2, 5, 8],
+    [0, 4, 8],
+    [2, 4, 6],
+  ];
+  bool venceu(String simbolo) {
+    return linhas.any((l) => l.every((i) => tabuleiro[i] == simbolo));
+  }
+
+  bool acabou() {
+    final ganhou = venceu('X');
+    final perdeu = venceu('O');
+    if (!ganhou && !perdeu && tabuleiro.contains('')) return false;
+
+    setState(() {
+      if (ganhou) {
+        mensagem = 'Você venceu! Alarme desligado.';
+      } else if (rodada == 3) {
+        mensagem = 'Fim das 3 rodadas. Alarme desligado.';
+      } else {
+        mensagem = perdeu ? 'O robô venceu!' : 'Empate!';
+      }
+    });
+    if (!ganhou && rodada < 3) {
+      Future.delayed(const Duration(seconds: 2), novaRodada);
+    }
+    return true;
+  }
+
+  void novaRodada() {
+    if (!mounted) return;
+    setState(() {
+      rodada++;
+      tabuleiro = List.filled(9, '');
+      mensagem = 'Sua vez!';
+    });
+  }
+
+  int? completarLinha(String simbolo) {
+    for (final l in linhas) {
+      if (l.where((i) => tabuleiro[i] == simbolo).length == 2) {
+        for (final i in l) {
+          if (tabuleiro[i] == '') return i;
+        }
+      }
+    }
+    return null;
+  }
+
+  int escolherCasa(List<int> livres) {
+    final cantos = [0, 2, 6, 8].where(livres.contains).toList();
+    return completarLinha('O') ??
+        completarLinha('X') ??
+        (livres.contains(4) ? 4 : null) ??
+        (cantos.isNotEmpty ? cantos[Random().nextInt(cantos.length)] : null) ??
+        livres[Random().nextInt(livres.length)];
+  }
+
+  void jogadaDoRobo() {
+    List<int> livres = [];
+    for (int i = 0; i < 9; i++) {
+      if (tabuleiro[i] == '') livres.add(i);
+    }
+    if (livres.isEmpty) return;
+
+    int casa = escolherCasa(livres);
+    setState(() {
+      tabuleiro[casa] = 'O';
+    });
+  }
+
+  void jogar(int i) {
+    if (tabuleiro[i] != '' || venceu('X') || venceu('O')) return;
+
+    setState(() {
+      tabuleiro[i] = 'X';
+    });
+    if (acabou()) return;
+    jogadaDoRobo();
+    acabou();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text('Rodada $rodada de 3')),
+      bottomNavigationBar: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Text(
+          mensagem,
+          textAlign: TextAlign.center,
+          style: const TextStyle(fontSize: 24),
+        ),
+      ),
+      body: Center(
+        child: AspectRatio(
+          aspectRatio: 1,
+          child: GridView.count(
+            crossAxisCount: 3,
+            padding: const EdgeInsets.all(16),
+            mainAxisSpacing: 8,
+            crossAxisSpacing: 8,
+            children: List.generate(9, (i) {
+              return ElevatedButton(
+                style: ElevatedButton.styleFrom(
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                ),
+                onPressed: () => jogar(i),
+                child: Text(tabuleiro[i], style: const TextStyle(fontSize: 48)),
+              );
+            }),
+          ),
+        ),
+      ),
+    );
+  }
+}
