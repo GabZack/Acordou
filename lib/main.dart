@@ -39,6 +39,12 @@ class _MyHomePageState extends State<MyHomePage> {
       setState(() {
         _horario = DateTime.now();
       });
+
+      if (_alarme != null &&
+          _alarme!.hour == _horario.hour &&
+          _alarme!.minute == _horario.minute) {
+        _alarme = null;
+      }
     });
   }
 
@@ -62,8 +68,10 @@ class _MyHomePageState extends State<MyHomePage> {
               },
               child: Text("Criar Alarme"),
             ),
-            Text(_alarme == null ? "Nenhum Alarme" : 
-            '${_alarme!.hour.toString().padLeft(2, "0")}:${_alarme!.minute.toString().padLeft(2, "0")}',
+            Text(
+              _alarme == null
+                  ? "Nenhum Alarme"
+                  : '${_alarme!.hour.toString().padLeft(2, "0")}:${_alarme!.minute.toString().padLeft(2, "0")}',
             ),
           ],
         ),
