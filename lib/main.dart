@@ -30,6 +30,7 @@ class MyHomePage extends StatefulWidget {
 
 class _MyHomePageState extends State<MyHomePage> {
   DateTime _horario = DateTime.now();
+  TimeOfDay? _alarme;
 
   @override
   void initState() {
@@ -52,8 +53,18 @@ class _MyHomePageState extends State<MyHomePage> {
               '${_horario.hour.toString().padLeft(2, "0")}:${_horario.minute.toString().padLeft(2, "0")}',
               style: Theme.of(context).textTheme.headlineMedium,
             ),
-            ElevatedButton(onPressed: (){showTimePicker(context: context, initialTime: TimeOfDay.now());},
-             child: Text("Criar Alarme")),
+            ElevatedButton(
+              onPressed: () async {
+                _alarme = await showTimePicker(
+                  context: context,
+                  initialTime: TimeOfDay.now(),
+                );
+              },
+              child: Text("Criar Alarme"),
+            ),
+            Text(_alarme == null ? "Nenhum Alarme" : 
+            '${_alarme!.hour.toString().padLeft(2, "0")}:${_alarme!.minute.toString().padLeft(2, "0")}',
+            ),
           ],
         ),
       ),
