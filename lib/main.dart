@@ -1,5 +1,7 @@
 import 'dart:async';
 
+import 'package:audioplayers/audioplayers.dart';
+
 import 'package:material_ui/material_ui.dart';
 
 void main() {
@@ -31,6 +33,7 @@ class MyHomePage extends StatefulWidget {
 class _MyHomePageState extends State<MyHomePage> {
   DateTime _horario = DateTime.now();
   TimeOfDay? _alarme;
+  final _som = AudioPlayer();
 
   @override
   void initState() {
@@ -43,6 +46,7 @@ class _MyHomePageState extends State<MyHomePage> {
       if (_alarme != null &&
           _alarme!.hour == _horario.hour &&
           _alarme!.minute == _horario.minute) {
+        _som.play(AssetSource("bip.wav"));
         _alarme = null;
       }
     });
