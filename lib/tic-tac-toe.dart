@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'dart:math';
 
 import 'package:material_ui/material_ui.dart';
@@ -13,6 +15,7 @@ class _JogoDaVelhaState extends State<JogoDaVelha> {
   List<String> tabuleiro = List.filled(9, '');
   int rodada = 1;
   String mensagem = 'Sua vez!';
+  Timer? inatividade;
   static const linhas = [
     [0, 1, 2],
     [3, 4, 5],
@@ -27,11 +30,34 @@ class _JogoDaVelhaState extends State<JogoDaVelha> {
     return linhas.any((l) => l.every((i) => tabuleiro[i] == simbolo));
   }
 
+  void reiniciarInatividade() {
+    inatividade?.cancel();
+    inatividade = Timer(const Duration(seconds: 15), () {
+      setState(() {
+        rodada = 1;
+        tabuleiro = List.filled(9, '');
+        mensagem = 'Você ficou parado! Voltando à rodada 1.';
+      });
+    });
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    reiniciarInatividade();
+  }
+
+  @override
+  void dispose() {
+    inatividade?.cancel();
+    super.dispose();
+  }
+
   bool acabou() {
     final ganhou = venceu('X');
     final perdeu = venceu('O');
     if (!ganhou && !perdeu && tabuleiro.contains('')) return false;
-
+    inatividade?.cancel();
     setState(() {
       if (ganhou) {
         mensagem = 'Você venceu! Alarme desligado.';
@@ -54,6 +80,7 @@ class _JogoDaVelhaState extends State<JogoDaVelha> {
       tabuleiro = List.filled(9, '');
       mensagem = 'Sua vez!';
     });
+    reiniciarInatividade();
   }
 
   int? completarLinha(String simbolo) {
@@ -91,7 +118,7 @@ class _JogoDaVelhaState extends State<JogoDaVelha> {
 
   void jogar(int i) {
     if (tabuleiro[i] != '' || venceu('X') || venceu('O')) return;
-
+    reiniciarInatividade();
     setState(() {
       tabuleiro[i] = 'X';
     });
