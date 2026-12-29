@@ -4,6 +4,8 @@ import 'package:audioplayers/audioplayers.dart';
 
 import 'package:material_ui/material_ui.dart';
 
+import 'tic_tac_toe.dart';
+
 void main() {
   runApp(const MyApp());
 }
@@ -38,7 +40,7 @@ class _MyHomePageState extends State<MyHomePage> {
   @override
   void initState() {
     super.initState();
-    Timer.periodic(Duration(seconds: 1), (timer) {
+    Timer.periodic(Duration(seconds: 1), (timer) async {
       setState(() {
         _horario = DateTime.now();
       });
@@ -49,6 +51,11 @@ class _MyHomePageState extends State<MyHomePage> {
         _som.setReleaseMode(ReleaseMode.loop);
         _som.play(AssetSource("bip.wav"));
         _alarme = null;
+        await Navigator.push(
+          context,
+          MaterialPageRoute(builder: (context) => JogoDaVelha()),
+        );
+        _som.stop();
       }
     });
   }

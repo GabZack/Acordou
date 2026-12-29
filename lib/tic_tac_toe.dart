@@ -70,6 +70,9 @@ class _JogoDaVelhaState extends State<JogoDaVelha> {
     if (!ganhou && rodada < 3) {
       Future.delayed(const Duration(seconds: 2), novaRodada);
     }
+    else{
+      Navigator.pop(context);
+    }
     return true;
   }
 
