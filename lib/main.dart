@@ -78,6 +78,12 @@ class _MyHomePageState extends State<MyHomePage> {
                   ? "Nenhum Alarme"
                   : '${_alarme!.hour.toString().padLeft(2, "0")}:${_alarme!.minute.toString().padLeft(2, "0")}',
             ),
+            ElevatedButton(
+              onPressed: () {
+                _som.stop();
+              },
+              child: Text("Parar"),
+            ),
           ],
         ),
       ),
