@@ -69,8 +69,7 @@ class _JogoDaVelhaState extends State<JogoDaVelha> {
     });
     if (!ganhou && rodada < 3) {
       Future.delayed(const Duration(seconds: 2), novaRodada);
-    }
-    else{
+    } else {
       Navigator.pop(context);
     }
     return true;
@@ -98,6 +97,10 @@ class _JogoDaVelhaState extends State<JogoDaVelha> {
   }
 
   int escolherCasa(List<int> livres) {
+    final burrice = (rodada - 1) * 2;
+    if (Random().nextInt(10) < burrice) {
+      return livres[Random().nextInt(livres.length)];
+    }
     final cantos = [0, 2, 6, 8].where(livres.contains).toList();
     return completarLinha('O') ??
         completarLinha('X') ??
