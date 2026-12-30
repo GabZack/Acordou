@@ -49,7 +49,7 @@ class _MyHomePageState extends State<MyHomePage> {
           _alarme!.hour == _horario.hour &&
           _alarme!.minute == _horario.minute) {
         _som.setReleaseMode(ReleaseMode.loop);
-        _som.play(AssetSource("bip.wav"));
+        _som.play(AssetSource("musiquinha_alarme.wav"));
         _alarme = null;
         await Navigator.push(
           context,
