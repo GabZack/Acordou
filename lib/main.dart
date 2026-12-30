@@ -1,12 +1,15 @@
 import 'dart:async';
 
 import 'package:audioplayers/audioplayers.dart';
+import 'package:alarm/alarm.dart';
 
 import 'package:material_ui/material_ui.dart';
 
 import 'tic_tac_toe.dart';
 
-void main() {
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await Alarm.init();
   runApp(const MyApp());
 }
 
@@ -77,6 +80,12 @@ class _MyHomePageState extends State<MyHomePage> {
                   context: context,
                   initialTime: TimeOfDay.now(),
                 );
+              if (_alarme != null) {
+                var dia = DateTime(_horario.year,_horario.month,_horario.day,_alarme!.hour,_alarme!.minute);
+                if(dia.isBefore(_horario)){
+                  dia = dia.add (Duration(days: 1));
+                }
+                }
               },
               child: Text("Criar Alarme"),
             ),
