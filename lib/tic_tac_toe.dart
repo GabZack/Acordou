@@ -105,7 +105,7 @@ class _JogoDaVelhaState extends State<JogoDaVelha> {
   }
 
   int escolherCasa(List<int> livres) {
-    final burrice = (rodada - 1) * 2;
+    final burrice = rodada - 1;
     if (Random().nextInt(10) < burrice) {
       return livres[Random().nextInt(livres.length)];
     }
