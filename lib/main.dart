@@ -1,6 +1,5 @@
 import 'dart:async';
 
-import 'package:audioplayers/audioplayers.dart';
 import 'package:alarm/alarm.dart';
 
 import 'package:material_ui/material_ui.dart';
@@ -20,7 +19,9 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Acordou?',
-      theme: ThemeData(colorScheme: .fromSeed(seedColor: Colors.deepPurple)),
+      theme: ThemeData(
+        colorScheme: .fromSeed(seedColor: const Color.fromARGB(255, 255, 0, 0)),
+      ),
       home: const MyHomePage(title: 'Flutter Demo Home Page'),
     );
   }
@@ -38,8 +39,6 @@ class MyHomePage extends StatefulWidget {
 class _MyHomePageState extends State<MyHomePage> {
   DateTime _horario = DateTime.now();
   TimeOfDay? _alarme;
-  final _som = AudioPlayer();
-
   @override
   void initState() {
     super.initState();
@@ -47,18 +46,15 @@ class _MyHomePageState extends State<MyHomePage> {
       setState(() {
         _horario = DateTime.now();
       });
-
-      if (_alarme != null &&
-          _alarme!.hour == _horario.hour &&
-          _alarme!.minute == _horario.minute) {
-        _som.setReleaseMode(ReleaseMode.loop);
-        _som.play(AssetSource("musiquinha_alarme.wav"));
-        _alarme = null;
+    });
+    Alarm.ringing.listen((tocando) async {
+      if (tocando.alarms.isNotEmpty) {
         await Navigator.push(
           context,
           MaterialPageRoute(builder: (context) => JogoDaVelha()),
         );
-        _som.stop();
+        await Alarm.stop(1);
+        _alarme = null;
       }
     });
   }
@@ -80,11 +76,28 @@ class _MyHomePageState extends State<MyHomePage> {
                   context: context,
                   initialTime: TimeOfDay.now(),
                 );
-              if (_alarme != null) {
-                var dia = DateTime(_horario.year,_horario.month,_horario.day,_alarme!.hour,_alarme!.minute);
-                if(dia.isBefore(_horario)){
-                  dia = dia.add (Duration(days: 1));
-                }
+                if (_alarme != null) {
+                  var dia = DateTime(
+                    _horario.year,
+                    _horario.month,
+                    _horario.day,
+                    _alarme!.hour,
+                    _alarme!.minute,
+                  );
+                  if (dia.isBefore(_horario)) {
+                    dia = dia.add(Duration(days: 1));
+                  }
+                  final ficha = AlarmSettings(
+                    id: 1,
+                    dateTime: dia,
+                    assetAudioPath: "assets/musiquinha_alarme.wav",
+                    notificationSettings: NotificationSettings(
+                      title: "Acordou?",
+                      body: "",
+                    ),
+                    volumeSettings: VolumeSettings.fixed(volume: 0.7),
+                  );
+                  await Alarm.set(alarmSettings: ficha);
                 }
               },
               child: Text("Criar Alarme"),
