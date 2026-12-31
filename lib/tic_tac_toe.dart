@@ -78,7 +78,7 @@ class _JogoDaVelhaState extends State<JogoDaVelha> {
     if (!ganhou && empates < 5) {
       Future.delayed(const Duration(seconds: 2), novaRodada);
     } else {
-      Navigator.pop(context);
+      Navigator.pop(context, true);
     }
     return true;
   }
@@ -143,35 +143,38 @@ class _JogoDaVelhaState extends State<JogoDaVelha> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: Text('Empates para desligar: $empates | 5')),
-      bottomNavigationBar: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Text(
-          mensagem,
-          textAlign: TextAlign.center,
-          style: const TextStyle(fontSize: 24),
+    return PopScope(
+      canPop: false,
+      child: Scaffold(
+        appBar: AppBar(title: Text('Empates para desligar: $empates | 5')),
+        bottomNavigationBar: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Text(
+            mensagem,
+            textAlign: TextAlign.center,
+            style: const TextStyle(fontSize: 24),
+          ),
         ),
-      ),
-      body: Center(
-        child: AspectRatio(
-          aspectRatio: 1,
-          child: GridView.count(
-            crossAxisCount: 3,
-            padding: const EdgeInsets.all(16),
-            mainAxisSpacing: 8,
-            crossAxisSpacing: 8,
-            children: List.generate(9, (i) {
-              return ElevatedButton(
-                style: ElevatedButton.styleFrom(
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12),
+        body: Center(
+          child: AspectRatio(
+            aspectRatio: 1,
+            child: GridView.count(
+              crossAxisCount: 3,
+              padding: const EdgeInsets.all(16),
+              mainAxisSpacing: 8,
+              crossAxisSpacing: 8,
+              children: List.generate(9, (i) {
+                return ElevatedButton(
+                  style: ElevatedButton.styleFrom(
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12),
+                    ),
                   ),
-                ),
-                onPressed: () => jogar(i),
-                child: Text(tabuleiro[i], style: const TextStyle(fontSize: 48)),
-              );
-            }),
+                  onPressed: () => jogar(i),
+                  child: Text(tabuleiro[i], style: const TextStyle(fontSize: 48)),
+                );
+              }),
+            ),
           ),
         ),
       ),

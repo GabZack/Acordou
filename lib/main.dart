@@ -49,12 +49,14 @@ class _MyHomePageState extends State<MyHomePage> {
     });
     Alarm.ringing.listen((tocando) async {
       if (tocando.alarms.isNotEmpty) {
-        await Navigator.push(
+        final jogou = await Navigator.push(
           context,
           MaterialPageRoute(builder: (context) => JogoDaVelha()),
         );
-        await Alarm.stop(1);
-        _alarme = null;
+        if (jogou == true) {
+          await Alarm.stop(1);
+          _alarme = null;
+        }
       }
     });
   }
