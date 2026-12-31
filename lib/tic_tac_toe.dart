@@ -144,7 +144,7 @@ class _JogoDaVelhaState extends State<JogoDaVelha> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text('Empates para o alarme desligar: $empates | 5')),
+      appBar: AppBar(title: Text('Empates para desligar: $empates | 5')),
       bottomNavigationBar: Padding(
         padding: const EdgeInsets.all(16),
         child: Text(
