@@ -14,6 +14,7 @@ class JogoDaVelha extends StatefulWidget {
 class _JogoDaVelhaState extends State<JogoDaVelha> {
   List<String> tabuleiro = List.filled(9, '');
   int rodada = 1;
+  int empates = 0;
   String mensagem = 'Sua vez!';
   Timer? inatividade;
   static const linhas = [
@@ -35,6 +36,7 @@ class _JogoDaVelhaState extends State<JogoDaVelha> {
     inatividade = Timer(const Duration(seconds: 15), () {
       setState(() {
         rodada = 1;
+        empates = 0;
         tabuleiro = List.filled(9, '');
         mensagem = 'Você ficou parado! Voltando à rodada 1.';
       });
@@ -58,16 +60,22 @@ class _JogoDaVelhaState extends State<JogoDaVelha> {
     final perdeu = venceu('O');
     if (!ganhou && !perdeu && tabuleiro.contains('')) return false;
     inatividade?.cancel();
+    if (!ganhou && !perdeu) empates++;
     setState(() {
       if (ganhou) {
         mensagem = 'Você venceu! Alarme desligado.';
-      } else if (rodada == 3) {
-        mensagem = 'Fim das 3 rodadas. Alarme desligado.';
-      } else {
-        mensagem = perdeu ? 'O robô venceu!' : 'Empate!';
+      }
+      else if (empates == 5) {
+        mensagem = '5 empates. Alarme desligado.';
+      }
+      else if (perdeu) {
+        mensagem = 'O robô venceu!';
+      }
+      else {
+        mensagem = 'Empate!';
       }
     });
-    if (!ganhou && rodada < 3) {
+    if (!ganhou && empates < 5) {
       Future.delayed(const Duration(seconds: 2), novaRodada);
     } else {
       Navigator.pop(context);
@@ -136,7 +144,7 @@ class _JogoDaVelhaState extends State<JogoDaVelha> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text('Rodada $rodada de 3')),
+      appBar: AppBar(title: Text('Empates para o alarme desligar: $empates | 5')),
       bottomNavigationBar: Padding(
         padding: const EdgeInsets.all(16),
         child: Text(
