@@ -93,6 +93,7 @@ class _MyHomePageState extends State<MyHomePage> {
                     id: 1,
                     dateTime: dia,
                     assetAudioPath: "assets/musiquinha_alarme.wav",
+                    androidStopAlarmOnTermination: false,
                     notificationSettings: NotificationSettings(
                       title: "Acordou?",
                       body: "",
