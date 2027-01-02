@@ -96,6 +96,7 @@ class _MyHomePageState extends State<MyHomePage> {
                     notificationSettings: NotificationSettings(
                       title: "Acordou?",
                       body: "",
+                      androidStopAlarmOnDismiss: false,
                     ),
                     volumeSettings: VolumeSettings.fixed(volume: 0.7),
                   );
