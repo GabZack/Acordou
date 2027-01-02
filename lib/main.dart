@@ -99,7 +99,10 @@ class _MyHomePageState extends State<MyHomePage> {
                       body: "",
                       androidStopAlarmOnDismiss: false,
                     ),
-                    volumeSettings: VolumeSettings.fixed(volume: 0.7),
+                    volumeSettings: VolumeSettings.fixed(
+                      volume: 1,
+                      volumeEnforced: true,
+                    ),
                   );
                   await Alarm.set(alarmSettings: ficha);
                 }
